@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaibhav Chandra — backend, security, open source</title>
+<meta name="description" content="Vaibhav Chandra builds backend systems in Python, Go and Java, then breaks them to find where the trust boundary fails.">
+<meta name="author" content="Vaibhav Chandra">
+<meta name="theme-color" content="#11100e">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Vaibhav Chandra — backend, security, open source">
+<meta property="og:description" content="lazy enough to automate it, stubborn enough to fix it upstream">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2311100e'/%3E%3Ccircle cx='22' cy='22' r='14' fill='%23ff4d42'/%3E%3Cpath d='M42 50 56 24 58 50Z' fill='%23f5b301'/%3E%3Crect x='8' y='42' width='16' height='16' fill='%233d8bfd'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vaibhav Chandra","email":"mailto:x64vbhv@soslab.tech","sameAs":["https://github.com/x64vbhv","https://www.linkedin.com/in/x64vbhv/","https://medium.com/@x64vbhv","https://x.com/x64vbhv"]}</script>
+<style>
+:root{--bg:#11100e;--ink:#f2ead8;--mut:#c9bda0;--dim:#a99c80;--red:#ff4d42;--blue:#4da3ff;--blue-deep:#1d5fa8;--yellow:#f5b301;--line:#f2ead8;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;padding:0 clamp(16px,4vw,60px);max-width:1500px;margin:auto}
+::selection{background:var(--yellow);color:#111}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--yellow);color:#111;font-weight:900;padding:12px 18px;z-index:20}
+.skip:focus{left:12px;top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:16px 28px;align-items:center;flex-wrap:wrap;padding:18px 0;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:6px solid var(--line)}
+.name{font-weight:900;text-transform:uppercase;letter-spacing:-.01em;padding:6px 0}.name i{color:var(--red);font-style:normal}
+nav{display:flex;gap:4px 22px;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px 0}nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;padding:8px 2px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--yellow);border-bottom-color:var(--red)}
+.loc,nav a,.label{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hero{padding:clamp(56px,9vw,110px) 0 clamp(48px,7vw,90px);position:relative;isolation:isolate;overflow:clip}
+.shapes{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.shapes i{position:absolute;display:block}
+.shapes .c{right:3%;top:9%;width:clamp(96px,15vw,190px);aspect-ratio:1;border-radius:50%;background:var(--red)}
+.shapes .t{right:21%;bottom:6%;width:0;height:0;border-left:clamp(38px,5.5vw,72px) solid transparent;border-right:clamp(38px,5.5vw,72px) solid transparent;border-bottom:clamp(66px,9vw,124px) solid var(--yellow)}
+.shapes .s{right:8%;bottom:16%;width:clamp(34px,4.5vw,58px);aspect-ratio:1;background:var(--blue);transform:rotate(12deg)}
+h1{font-size:clamp(44px,12vw,180px);max-width:100%;overflow-wrap:break-word;line-height:.85;text-transform:uppercase;letter-spacing:-.05em;text-wrap:balance}
+h1 span{display:block}h1 .alt{color:var(--blue)}
+.tag{font-size:clamp(22px,3vw,38px);font-weight:800;line-height:1.15;max-width:24ch;margin:42px 0;text-wrap:balance}
+.tag em{color:var(--yellow);font-style:normal}
+.hero-row{display:flex;gap:24px 60px;justify-content:space-between;align-items:start;flex-wrap:wrap;border-top:2px solid var(--line);padding-top:22px}
+.hero-row p{max-width:55ch;color:var(--mut);line-height:1.65;text-wrap:pretty}
+.hero-row b{color:var(--ink)}
+.cta{font-weight:900;border-bottom:6px solid var(--red);padding:6px 0;white-space:nowrap}
+.cta:hover{color:var(--yellow)}
+section{padding:clamp(56px,8vw,90px) 0 0;scroll-margin-top:84px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;border-top:6px solid var(--line);padding-top:16px;margin-bottom:42px}
+.sec-head span{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:right;min-width:0;overflow-wrap:break-word}
+h2{font-size:clamp(36px,7vw,96px);max-width:100%;overflow-wrap:break-word;text-transform:uppercase;line-height:.9;letter-spacing:-.03em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.grid3 article,.grid4 article{min-width:0;overflow-wrap:break-word;border:2px solid var(--line);padding:24px;transition:transform .18s ease,box-shadow .18s ease}
+.grid3 article:hover,.grid4 article:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--red)}
+.grid3 article:nth-child(2){background:var(--blue-deep)}
+.grid3 article:nth-child(2):hover{box-shadow:8px 8px 0 var(--yellow)}
+.grid3 article:nth-child(3){background:var(--yellow);color:#111;border-color:var(--yellow)}
+.grid3 article:nth-child(3):hover{box-shadow:8px 8px 0 var(--blue)}
+.grid3 .label{color:inherit;opacity:.88}
+.grid3 h3{font-size:26px;line-height:1.15;margin:16px 0 10px}
+.grid4 h3{font-size:20px;text-transform:uppercase;margin-bottom:14px}
+.grid3 p:not(.label),.grid4 p{line-height:1.65;color:inherit;opacity:.9}
+.row{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1fr) 150px;gap:16px 32px;align-items:baseline;padding:30px 12px;border-top:2px solid var(--line);transition:background .18s ease}
+.row:last-child{border-bottom:2px solid var(--line)}
+.row:hover{background:#1a1813;box-shadow:inset 6px 0 0 var(--red)}
+.no{font:700 12px var(--mono);color:var(--red)}
+.row>*{min-width:0}.row h3{font-size:clamp(25px,3vw,42px);overflow-wrap:break-word;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}
+.row h3 a:hover{color:var(--yellow)}
+.row p{color:var(--mut);line-height:1.65;text-wrap:pretty}
+.meta{text-align:right}.meta b,.meta small{display:block}
+.meta b{color:var(--yellow);text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+.meta small{color:var(--dim);margin-top:8px;font-family:var(--mono);line-height:1.5}
+.post{display:block;padding:36px 12px;border-top:2px solid var(--line);transition:background .18s ease}
+.post:hover{background:#1a1813;box-shadow:inset 6px 0 0 var(--blue)}
+.post h3{font-size:clamp(28px,5vw,64px);overflow-wrap:break-word;line-height:1.02;letter-spacing:-.03em;margin:14px 0;text-wrap:balance}
+.post:hover h3{color:var(--yellow)}
+.post p:not(.label){color:var(--mut);line-height:1.65;max-width:60ch;text-wrap:pretty}
+.read{display:inline-block;margin-top:16px;font-weight:900;border-bottom:5px solid var(--blue);padding-bottom:3px}
+.hello{display:inline-block;max-width:100%;font-size:clamp(40px,10vw,150px);overflow-wrap:break-word;line-height:.95;font-weight:900;text-transform:uppercase;letter-spacing:-.04em}
+.hello:hover{color:var(--yellow)}
+.mail{margin:20px 0 40px;color:var(--mut);font-family:var(--mono);font-style:normal;overflow-wrap:anywhere}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}
+.links a{display:flex;justify-content:space-between;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;gap:4px 12px;padding:16px 4px;border-top:1px solid #6b604b;min-height:52px;align-items:center}
+.links a:hover{color:var(--yellow);box-shadow:inset 0 -3px 0 var(--red)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:clamp(56px,8vw,90px);padding:24px 0 36px;border-top:6px solid var(--line);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.loc{display:none}header{gap:8px 20px}nav{order:3;flex-basis:100%}.grid3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:36px minmax(0,1fr);padding:24px 8px}.row p,.meta{grid-column:2;text-align:left}.shapes .c{opacity:.75}.shapes .t{right:6%;opacity:.8}.shapes .s{display:none}}
+@media(max-width:520px){body{padding:0 16px}.grid4,.links{grid-template-columns:minmax(0,1fr)}h1{font-size:15vw}h2{font-size:11vw}.sec-head span{flex-basis:100%;text-align:left}.hello{font-size:13vw}.tag{font-size:21px}.grid3 article,.grid4 article{padding:20px}.row{padding:22px 4px}.post{padding:28px 4px}footer span{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media(forced-colors:active){.shapes{display:none}.grid3 article,.grid4 article{forced-color-adjust:none}}
+@media print{body{background:#fff;color:#000;padding:0}header{position:static}nav,.shapes,.skip{display:none}section{padding-top:36px}.row:hover,.post:hover{background:none;box-shadow:none}a{text-decoration:underline}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="name" href="#" aria-label="Vaibhav Chandra, home">Vaibhav Chandra<i>.</i></a>
+<nav aria-label="Primary"><a href="#now">Now</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
+<span class="loc">Lucknow — Ghaziabad, IN</span>
+</header>
+<main id="main">
+<div class="hero">
+<div class="shapes" aria-hidden="true"><i class="c"></i><i class="t"></i><i class="s"></i></div>
+<p class="label">● Backend / Security / Open source</p>
+<h1><span>Vaibhav</span><span class="alt">Chandra.</span></h1>
+<p class="tag">lazy enough to automate it, <em>stubborn enough</em> to fix it upstream</p>
+<div class="hero-row"><p>I build backend systems in <b>Python, Go and Java</b> — APIs and automation — then I go looking for the place where the system trusts something it shouldn't. When I find it, I fix it <b>upstream</b>, in the open.</p><a class="cta" href="#work">Selected work ↓</a></div>
+</div>
+
+<section id="now" aria-labelledby="now-h">
+<div class="sec-head"><h2 id="now-h">Now</h2><span>01 / Current</span></div>
+<div class="grid3">
+<article><p class="label">Technical society</p><h3>Software on Service (SOS)</h3><p>Founding member of the technical society. Backend and cybersecurity work for society projects and events.</p></article>
+<article><p class="label">Open source</p><h3>Fixing things upstream</h3><p>Bug fixes merged upstream in Python and Java projects. Stubborn enough to fix it upstream.</p></article>
+<article><p class="label">Direction</p><h3>AI × security</h3><p>Exploring local LLM inference and AI for cybersecurity. Lazy enough to automate it.</p></article>
+</div>
+</section>
+
+<section id="experience" aria-labelledby="experience-h">
+<div class="sec-head"><h2 id="experience-h">Experience</h2><span>02 / LinkedIn</span></div>
+<article class="row"><span class="no">01</span><h3>Founder, Fox7 Studio</h3><p>Building an independent software studio and shipping products end to end. Product, backend and release work handled solo.</p><div class="meta"><b>Present</b><small>Startup · product development</small></div></article>
+<article class="row"><span class="no">02</span><h3>Founding Member, SOS</h3><p>Software on Service (SOS), the technical society. Backend and cybersecurity work for society projects and events.</p><div class="meta"><b>Present</b><small>Technical society</small></div></article>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+<div class="sec-head"><h2 id="work-h">Work</h2><span>03 / Selected</span></div>
+<article class="row"><span class="no">01</span><h3><a href="https://github.com/x64vbhv/ntes-client" rel="noopener noreferrer">ntes-client ↗</a></h3><p>Unofficial Python client for Indian Railways NTES enquiry services. Published, installable, documented.</p><div class="meta"><b>Published</b><small>Python · REST · packaging</small></div></article>
+<article class="row"><span class="no">02</span><h3>Arrow Fall</h3><p>Android puzzle game, around a thousand levels with daily challenges and rewarded ads.</p><div class="meta"><b>Live</b><small>Android · game systems</small></div></article>
+<article class="row"><span class="no">03</span><h3>Indian Railway API</h3><p>Developer API work around live train status, PNR and schedule data. Written up on Medium below.</p><div class="meta"><b>Built</b><small>Python · APIs</small></div></article>
+<article class="row"><span class="no">04</span><h3>MailZeno</h3><p>Chrome extension for Gmail open and click tracking. Implemented, not submitted.</p><div class="meta"><b>In development</b><small>Manifest V3 · Flask</small></div></article>
+<article class="row"><span class="no">05</span><h3>CollegePred</h3><p>Rule-based college counselling from official cutoffs. No astrology involved.</p><div class="meta"><b>Released</b><small>Python · data</small></div></article>
+<article class="row"><span class="no">06</span><h3>OceanEmbed</h3><p>CNN experiment reconstructing subsurface ocean temperatures from surface data.</p><div class="meta"><b>Experiment</b><small>TensorFlow · ML</small></div></article>
+</section>
+
+<section id="writing" aria-labelledby="writing-h">
+<div class="sec-head"><h2 id="writing-h">Writing</h2><span>04 / Medium · @x64vbhv</span></div>
+<a class="post" href="https://medium.com/@x64vbhv/breaking-the-payment-flow-a-price-tampering-vulnerability-in-a-vending-machine-api-c5e8a7ab63f1" rel="noopener noreferrer"><p class="label">Security · 8 min · May 2026</p><h3>Breaking the Payment Flow</h3><p>A price-tampering vulnerability in a vending machine API: the client told the server what to charge, and the server believed it.</p><span class="read">Read on Medium ↗</span></a>
+<a class="post" href="https://medium.com/@x64vbhv/indian-railway-api-how-to-get-live-train-status-pnr-and-schedule-data-in-your-app-d9eba00a0e2b" rel="noopener noreferrer"><p class="label">APIs · 6 min · Oct 2026</p><h3>Indian Railway API</h3><p>How to get live train status, PNR and schedule data in your app — and why no official public API exists to do it with.</p><span class="read">Read on Medium ↗</span></a>
+</section>
+
+<section id="stack" aria-labelledby="stack-h">
+<div class="sec-head"><h2 id="stack-h">Stack</h2><span>05 / Tools</span></div>
+<div class="grid4">
+<article><h3>Languages</h3><p>Python first.<br>Java with Spring.<br>Go basics, learning.<br>C and JavaScript.</p></article>
+<article><h3>Backend</h3><p>Flask, REST APIs,<br>SQLAlchemy.<br>SQLite, PostgreSQL,<br>MySQL, MongoDB.</p></article>
+<article><h3>Security</h3><p>Application security<br>and API trust<br>boundaries.</p></article>
+<article><h3>Exploring</h3><p>Local LLM inference,<br>computer vision,<br>ML experiments.</p></article>
+</div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+<div class="sec-head"><h2 id="contact-h" class="sr-only">Contact</h2><span>06 / Contact — open to remote backend internships</span></div>
+<a class="hello" href="mailto:x64vbhv@soslab.tech">Say hello.</a>
+<address class="mail">x64vbhv@soslab.tech</address>
+<div class="links">
+<a href="mailto:x64vbhv@soslab.tech"><span>Email</span><span>x64vbhv@soslab.tech</span></a>
+<a href="https://github.com/x64vbhv" rel="noopener noreferrer"><span>GitHub</span><span>@x64vbhv ↗</span></a>
+<a href="https://www.linkedin.com/in/x64vbhv/" rel="noopener noreferrer"><span>LinkedIn</span><span>in/x64vbhv ↗</span></a>
+<a href="https://medium.com/@x64vbhv" rel="noopener noreferrer"><span>Medium</span><span>@x64vbhv ↗</span></a>
+<a href="https://x.com/x64vbhv" rel="noopener noreferrer"><span>X</span><span>@x64vbhv ↗</span></a>
+<a href="https://www.threads.net/@ftw.guy" rel="noopener noreferrer"><span>Threads</span><span>@ftw.guy ↗</span></a>
+<a href="https://www.instagram.com/vbhv.ftw/" rel="noopener noreferrer"><span>Instagram</span><span>@vbhv.ftw ↗</span></a>
+<a href="https://t.me/x64vbhv" rel="noopener noreferrer"><span>Telegram</span><span>@x64vbhv ↗</span></a>
+</div>
+</section>
+</main>
+<footer><span>Vaibhav Chandra — backend nerd, allegedly</span><span>Stubborn enough to fix it upstream</span></footer>
+</body>
+</html>
